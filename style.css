@@ -1,0 +1,80 @@
+/* Change these variables to customise the theme. */
+:root {
+  color-scheme: dark;
+  --background: #052a30;
+  --panel: #494f37;
+  --screen: #bfc3c7; /* Grey calculator display */
+  --text: #f1ffff;
+  --muted: #b0d4d6;
+  --key: #ffd633;
+  --key-hover: #e6b800;
+  --operator: #ffcc00;
+  --accent: #ffe066;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  background: #ffffff; /* White area outside the calculator */
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+}
+.calculator {
+  width: min(94vw, 390px);
+  margin: 16px auto;
+  padding: clamp(14px, 4vw, 24px);
+  background: var(--panel);
+  border: 2px solid #000;
+  border-radius: 20px;
+  box-shadow: 0 15px 35px #0005;
+}
+header { text-align: center; }
+h1 { margin: 0 0 6px; font-size: 26px; }
+header p, .hint { color: var(--muted); font-size: 12px; line-height: 1.5; }
+.screen {
+  min-height: 100px;
+  padding: 15px;
+  margin: 20px 0;
+  background: var(--screen);
+  border: 2px solid #000;
+  border-radius: 12px;
+  text-align: right;
+  overflow-wrap: anywhere;
+  color: #17252b; /* Dark numbers on the grey screen */
+}
+.history { min-height: 20px; font-size: 13px; color: #394950; }
+output { display: block; font-size: clamp(25px, 7vw, 39px); font-weight: bold; }
+.keys { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; }
+button {
+  min-width: 0;
+  min-height: 58px;
+  padding: 8px 2px;
+  border: 1px solid #b28c00;
+  border-radius: 12px;
+  background: var(--key);
+  color: #1b2528;
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+/* Number buttons only: white with dark text. */
+button[data-digit] {
+  background: #ffffff;
+  color: #17252b;
+  border-color: #b8c1c5;
+}
+button[data-digit]:hover { background: #e8edf0; }
+button:hover { background: var(--key-hover); }
+button[data-digit]:hover { background: #e8edf0; }
+button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+button:active { transform: scale(.97); }
+.utility { color: #1b2528; }
+.operator { background: var(--operator); }
+.equals { background: #e52525; color: #ffffff; border-color: #a61010; }
+.equals:hover { background: #bf1717; }
+.hint { text-align: center; margin-bottom: 0; }
+@media (max-height: 640px) { .calculator { margin: 8px auto; } .screen { margin: 10px 0; min-height: 78px; } button { min-height: 45px; } }
